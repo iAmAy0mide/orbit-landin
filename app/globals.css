@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/*
+  Orbit — design tokens
+  Ledger aesthetic: warm ink canvas, paper surfaces, amber + moss accents.
+  All custom tokens live here (Tailwind v4 CSS-first config) — no tailwind.config.js.
+*/
+@theme {
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-plex-mono);
+
+  --color-canvas: #15130e;
+  --color-panel: #1e1a12;
+  --color-panel-2: #2a2418;
+  --color-hairline: #3c3420;
+  --color-hairline-soft: #2a2517;
+
+  --color-paper: #f3eedd;
+  --color-paper-dim: #d9d2bb;
+  --color-ink: #efe9d8;
+  --color-ink-muted: #b3a98c;
+  --color-ink-faint: #968c73;
+
+  --color-ember: #e8a33d;
+  --color-ember-soft: #f2c277;
+  --color-ember-deep: #b87a23;
+  --color-moss: #8ba27c;
+  --color-moss-soft: #aac09c;
+
+  --shadow-paper: 0 1px 0 rgba(0, 0, 0, 0.4), 0 12px 30px -12px rgba(0, 0, 0, 0.6);
+
+  --animate-drift: drift 14s ease-in-out infinite;
+
+  @keyframes drift {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-hairline);
+  }
+
+  html {
+    background: var(--color-canvas);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background: var(--color-ember);
+    color: var(--color-canvas);
+  }
+
+  /* Visible keyboard focus, kept on-brand instead of the browser default */
+  :focus-visible {
+    outline: 2px solid var(--color-ember);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
